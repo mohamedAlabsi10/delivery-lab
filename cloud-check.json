@@ -1,0 +1,30 @@
+{
+  "status": "Passed",
+  "platform": "GitHub Codespaces",
+  "storage": "/workspaces/.delivery-store/jobs",
+  "spark_workers": 2,
+  "job": "6e7ac7a2d412",
+  "step": "Cloud file read and ZIP checked",
+  "application": "app-20261225164123-0000",
+  "files": [
+    "By_month.json",
+    "By_zone.json",
+    "K-Means.json",
+    "Regression.json",
+    "job.json",
+    "original.json",
+    "prepared.json"
+  ],
+  "zip_verified": true,
+  "input_match": true,
+  "original_rows": 10100,
+  "clean_rows": 9980,
+  "started": "2026-12-25 16:41:19",
+  "finished": "2026-12-25 16:42:43",
+  "tasks": [
+    "Regression",
+    "K-Means",
+    "By zone",
+    "By month"
+  ]
+}

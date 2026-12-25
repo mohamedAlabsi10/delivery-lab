@@ -2,6 +2,20 @@
 
 A small PySpark project for SICT 4313. Users can upload order data, clean it, run four analyses and download a ZIP of the results.
 
+## Cloud demo
+
+Open [Delivery Lab](https://symmetrical-umbrella-5gpgpxwv5x5phvp4q-8000.app.github.dev/) while the owner's codespace is running. Use synthetic data only. Choose **Open cloud test** to inspect the first completed job or **Storage check** to see the verified files. For a new job, download the sample, select it under New analysis, leave all boxes checked and submit. The cloud limit is 48 MB per request. History is scoped to the browser session except for the shared sample.
+
+The service uses two one-core Spark Standalone workers on one GitHub Codespaces VM. It reads and writes files under /workspaces/.delivery-store/jobs. Data stays on the codespace volume until the codespace is deleted. It is separate from the Git repository. The full performance tests below used another single host with more worker processes.
+
+The demo can stop after inactivity. The owner can resume the existing codespace at https://github.com/codespaces and check the visibility of port 8000 in Ports. If the service has not started, run the command below once from the repository root and check /tmp/delivery-start.log. Share only the application on port 8000. Keep the editor and Spark administration ports private.
+
+```bash
+setsid -f python3 -u cloud.py > /tmp/delivery-start.log 2>&1 < /dev/null
+```
+
+If the shared demo is asleep, a reviewer with repository access can open Code, Codespaces, Create codespace on main using their own allowance. Wait for setup and open port 8000 from the Ports tab. This creates an independent copy of the app and a separate test job. Check your included quota first. The project also runs on Linux using the steps below.
+
 ## Run the project
 
 The source files are collected in **setup_project.py**. Each section contains one file as plain text. The script writes a new folder without changing an existing installation. Use Python 3.12 with Java 17 or 21 on Linux.
