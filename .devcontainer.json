@@ -1,0 +1,10 @@
+{
+  "name": "Delivery Lab",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {"label":"Delivery Lab", "onAutoForward":"notify"}
+  },
+  "otherPortsAttributes": {"onAutoForward":"ignore"},
+  "postStartCommand": "nohup python3 -u cloud.py > /tmp/delivery-start.log 2>&1 < /dev/null &"
+}
