@@ -14,7 +14,7 @@ def call(*args):
 if not base.exists():
     call(sys.executable,str(repo/"setup_project.py"))
 if not shutil.which("java"):
-    call("sudo","apt-get","update","-qq")
+    call("sudo","apt-get","-o","Dir::Etc::sourcelist=/etc/apt/sources.list.d/debian.sources","-o","Dir::Etc::sourceparts=-","update","-qq")
     call("sudo","apt-get","install","-y","--no-install-recommends","openjdk-17-jre-headless")
 if not os.environ.get("DELIVERY_INSTALLED"):
     vpy=store/"venv/bin/python"
